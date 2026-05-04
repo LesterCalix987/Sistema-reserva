@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4">
+
+        <h2 class="mb-4">Detalle de Reserva</h2>
+
+        <h5>Cliente</h5>
+        <p><strong>Nombre:</strong> {{ reserva.nombre }} {{ reserva.apellido }}</p>
+        <p><strong>Teléfono:</strong> {{ reserva.telefono }}</p>
+
+        <hr>
+
+        <h5>Reserva</h5>
+        <p>{{ reserva.descripcion }}</p>
+
+        <hr>
+
+        <a href="/clientes" class="btn btn-secondary">
+            <i class="fa fa-arrow-left"></i> Volver
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

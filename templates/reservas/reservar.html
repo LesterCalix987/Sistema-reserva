@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-lg p-4">
+
+            <h3 class="mb-3">Reservar Producto</h3>
+
+            <!-- PRODUCTO -->
+            <div class="mb-3">
+                <h5>{{ producto.nombre }}</h5>
+                <p class="text-muted">{{ producto.descripcion }}</p>
+                <strong>L. {{ producto.precio }}</strong>
+            </div>
+
+            <hr>
+
+            <!-- FORMULARIO -->
+            <form method="POST">
+
+                <input name="nombre" class="form-control mb-2" placeholder="Nombre" required>
+
+                <input name="apellido" class="form-control mb-2" placeholder="Apellido" required>
+
+                <input name="telefono" class="form-control mb-3" placeholder="Teléfono" required>
+
+                <button class="btn btn-success w-100">
+                    <i class="fa fa-check"></i> Confirmar Reserva
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Clientes</h2>
+
+<a href="/clientes/agregar" class="btn btn-primary mb-3">+ Agregar</a>
+
+<table id="tablaClientes" class="table table-bordered text-center">
+    <thead>
+
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Teléfono</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for c in clientes %}
+        <tr>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.apellido }}</td>
+            <td>{{ c.telefono }}</td>
+            <td>
+                <a href="/clientes/editar/{{ c.id }}" class="btn btn-warning btn-sm">
+                    <i class="fa fa-edit"></i>
+                </a>
+
+                <a href="/clientes/eliminar/{{ c.id }}" class="btn btn-danger btn-sm">
+                    <i class="fa fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h2>Reservas</h2>
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for r in reservas %}
+        <tr>
+            <!-- CLICK AL DETALLE -->
+            <td>
+                <a href="/reserva/{{ r.reserva_id }}" style="text-decoration:none;">
+                    {{ r.nombre }} {{ r.apellido }}
+                </a>
+            </td>
+
+            <td>{{ r.producto }}</td>
+            <td>{{ r.cantidad }}</td>
+            <td class="text-success fw-bold">L. {{ r.total }}</td>
+
+            <td>
+                <!-- EDITAR (CLIENTE CORRECTO) -->
+                <a href="/clientes/editar/{{ r.cliente_id }}" class="btn btn-warning btn-sm">
+                    <i class="fa fa-edit"></i>
+                </a>
+
+                <!-- ELIMINAR -->
+                <a href="/clientes/eliminar/{{ r.cliente_id }}" class="btn btn-danger btn-sm">
+                    <i class="fa fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/admin" class="btn btn-secondary mt-3">
+    <i class="fa fa-arrow-left"></i> Volver
+</a>
+
+<script>
+$(document).ready(function() {
+    $('#tablaClientes').DataTable({
+        pageLength: 5,
+        lengthMenu: [5, 10, 20, 50],
+        language: {
+            search: "Buscar:",
+            lengthMenu: "Mostrar _MENU_ registros",
+            info: "Mostrando _START_ a _END_ de _TOTAL_",
+            paginate: {
+                next: "Siguiente",
+                previous: "Anterior"
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

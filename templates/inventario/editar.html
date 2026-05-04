@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Editar Producto</h2>
+
+<form method="POST">
+
+<input name="nombre" value="{{ item.nombre }}" class="form-control mb-2" required>
+
+<input name="descripcion" value="{{ item.descripcion }}" class="form-control mb-2" required>
+
+<input name="cantidad" value="{{ item.cantidad }}" type="number" class="form-control mb-2" required>
+
+<input name="precio" value="{{ item.precio }}" type="number" step="0.01" class="form-control mb-2" required>
+
+<button class="btn btn-warning">
+    <i class="fa fa-edit"></i> Actualizar
+</button>
+
+<a href="/inventario" class="btn btn-secondary mt-3">
+    <i class="fa fa-arrow-left"></i> Volver
+</a>
+</form>
+
+{% endblock %}

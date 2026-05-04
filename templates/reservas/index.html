@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+body {
+    margin: 0;
+    background: #c8d88a;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #1f1f2e;
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: white;
+    padding: 25px 15px;
+    border-radius: 0 20px 20px 0;
+}
+
+.sidebar a {
+    display: block;
+    color: #aaa;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover {
+    background: #c8ff5a;
+    color: black;
+}
+
+/* CONTENIDO */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+/* HEADER */
+.header-box {
+    background: #f5f7fb;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* CARDS */
+.card-producto {
+    border-radius: 20px;
+    background: #f5f7fb;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.card-producto:hover {
+    transform: translateY(-6px);
+}
+
+.card-body h5 {
+    font-weight: bold;
+    color: #1f1f2e;
+}
+
+.card-body p {
+    color: #555;
+}
+
+.card-body h6 {
+    color: #1f1f2e;
+    font-weight: bold;
+}
+
+/* BOTÓN */
+.btn-reservar {
+    background: #c8ff5a;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.btn-reservar:hover {
+    background: #a3e635;
+}
+
+/* QUIENES SOMOS */
+.section-box {
+    background: #f5f7fb;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+    font-weight: bold;
+    color: #1f1f2e;
+}
+</style>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3><a href="/" style="color:white; text-decoration:none;">Eventify</a></h3>
+
+    <a href="#inicio">Dashboard</a>
+    <a href="#quienes">Nosotros</a>
+</div>
+
+<!-- CONTENIDO -->
+<div class="main">
+
+    <!-- HEADER BIEN ARMADO -->
+    <div class="header-box">
+        <div>
+            <h2>Reservas Eventify</h2>
+            <p class="text-muted">Selecciona un producto para tu evento</p>
+        </div>
+
+        <input type="text" placeholder="Buscar..." 
+               style="border-radius:20px; padding:8px 15px; border:none;">
+    </div>
+
+    <!-- PRODUCTOS -->
+    <div id="inicio" class="section">
+        <div class="row">
+        {% for item in inventario %}
+        <div class="col-md-4 col-sm-6 mb-4">
+
+            <div class="card card-producto">
+                <div class="card-body">
+                    <h5>{{ item.nombre }}</h5>
+                    <p>{{ item.descripcion }}</p>
+                    <h6>L. {{ item.precio }}</h6>
+
+                    <a href="/reservar/{{ item.id }}" class="btn btn-reservar w-100">
+                        Reservar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+        </div>
+    </div>
+
+    <!-- QUIENES SOMOS -->
+    <div id="quienes" class="mt-5">
+        <div class="section-box">
+            <h2>Quiénes somos</h2>
+            <p>
+                Somos una empresa dedicada a la renta de mobiliario para eventos como cumpleaños,
+                bodas, quinceaños y más. Ofrecemos calidad, responsabilidad y excelente servicio.
+            </p>
+        </div>
+    </div>
+
+</div>
+<script>
+document.querySelector("input[placeholder='Buscar...']")
+.addEventListener("keyup", function() {
+
+    let filtro = this.value.toLowerCase();
+
+    let tarjetas = document.querySelectorAll(".card-producto");
+
+    tarjetas.forEach(function(card) {
+        let texto = card.innerText.toLowerCase();
+
+        if (texto.includes(filtro)) {
+            card.parentElement.style.display = "block";
+        } else {
+            card.parentElement.style.display = "none";
+        }
+    });
+
+});
+</script>
+{% endblock %}

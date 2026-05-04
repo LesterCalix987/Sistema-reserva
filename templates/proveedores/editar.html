@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Editar Proveedor</h2>
+
+<form method="POST">
+
+<input name="nombre" value="{{ proveedor.nombre }}" class="form-control mb-2">
+
+<input name="telefono" value="{{ proveedor.telefono }}" class="form-control mb-2">
+
+<button class="btn btn-warning">
+    <i class="fa fa-edit"></i> Actualizar
+</button>
+
+</form>
+
+<a href="/proveedores" class="btn btn-secondary mt-3">
+    Volver
+</a>
+
+{% endblock %}

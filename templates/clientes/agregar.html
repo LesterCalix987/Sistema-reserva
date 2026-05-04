@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agregar Cliente</h2>
+
+<form method="POST">
+<input name="nombre" placeholder="Nombre" class="form-control mb-2">
+<input name="apellido" placeholder="Apellido" class="form-control mb-2">
+<input name="telefono" placeholder="Telefono" class="form-control mb-2">
+<button class="btn btn-success">Guardar</button>
+</form>
+
+{% endblock %}

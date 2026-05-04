@@ -1,0 +1,75 @@
+/* ===== DASHBOARD PRO ===== */
+
+body {
+    background: #c8d88a; /* fondo verde claro */
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #1e1e2f;
+    position: fixed;
+    color: white;
+    padding: 20px;
+    border-radius: 20px 0 0 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #aaa;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover {
+    background: #c8ff5a;
+    color: black;
+}
+
+/* MAIN */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+/* TARJETAS */
+.card-dashboard {
+    background: #f8f9fc;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+}
+
+/* CARD NEGRA */
+.card-dark {
+    background: #111;
+    color: white;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+/* TITULOS */
+.title {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* BUSCADOR */
+.search-box {
+    border-radius: 20px;
+    padding: 10px;
+    border: none;
+    width: 250px;
+}
+
+/* BOTONES */
+.btn-pro {
+    background: #c8ff5a;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: bold;
+}

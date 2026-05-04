@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Agregar Proveedor</h2>
+
+<form method="POST">
+    <input name="nombre" class="form-control mb-2" placeholder="Nombre" required>
+    <input name="telefono" class="form-control mb-2" placeholder="Teléfono" required>
+
+    <button class="btn btn-success">
+        <i class="fa fa-save"></i> Guardar
+    </button>
+</form>
+
+<a href="/proveedores" class="btn btn-secondary mt-3">
+    <i class="fa fa-arrow-left"></i> Volver
+</a>
+
+{% endblock %}
