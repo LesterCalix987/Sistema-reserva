@@ -38,7 +38,7 @@ def admin():
     return render_template('admin.html')
 
 
-# ------------------ RESERVAS (CATÁLOGO) ------------------
+# ------------------ RESERVAS ------------------
 @app.route('/reservas')
 def vista_reservas():
     conexion = get_connection()
@@ -62,7 +62,7 @@ def clientes():
     cursor.execute("SELECT * FROM clientes")
     clientes = cursor.fetchall()
 
-    # Reservas BIEN ARMADAS
+    # Reservas
     cursor.execute("""
         SELECT 
             r.id AS reserva_id, 
@@ -267,7 +267,6 @@ def reservar(id):
         conexion.commit()
         conexion.close()
 
-        # 🔥 IMPORTANTE (TE ARREGLO TU PROBLEMA)
         return redirect('/reservas#inicio')
 
     conexion.close()

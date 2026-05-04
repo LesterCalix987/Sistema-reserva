@@ -36,13 +36,11 @@ body {
     color: black;
 }
 
-/* CONTENIDO */
 .main {
     margin-left: 250px;
     padding: 30px;
 }
 
-/* HEADER */
 .header-box {
     background: #f5f7fb;
     border-radius: 20px;
@@ -53,7 +51,6 @@ body {
     align-items: center;
 }
 
-/* CARDS */
 .card-producto {
     border-radius: 20px;
     background: #f5f7fb;
@@ -80,7 +77,6 @@ body {
     font-weight: bold;
 }
 
-/* BOTÓN */
 .btn-reservar {
     background: #c8ff5a;
     color: black;
@@ -94,7 +90,6 @@ body {
     background: #a3e635;
 }
 
-/* QUIENES SOMOS */
 .section-box {
     background: #f5f7fb;
     border-radius: 20px;
@@ -108,7 +103,6 @@ h2 {
 }
 </style>
 
-<!-- SIDEBAR -->
 <div class="sidebar">
     <h3><a href="/" style="color:white; text-decoration:none;">Eventify</a></h3>
 
@@ -116,10 +110,8 @@ h2 {
     <a href="#quienes">Nosotros</a>
 </div>
 
-<!-- CONTENIDO -->
 <div class="main">
 
-    <!-- HEADER BIEN ARMADO -->
     <div class="header-box">
         <div>
             <h2>Reservas Eventify</h2>
@@ -130,7 +122,6 @@ h2 {
                style="border-radius:20px; padding:8px 15px; border:none;">
     </div>
 
-    <!-- PRODUCTOS -->
     <div id="inicio" class="section">
         <div class="row">
         {% for item in inventario %}

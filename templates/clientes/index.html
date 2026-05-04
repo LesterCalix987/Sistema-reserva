@@ -4,7 +4,7 @@
 
 <h2>Clientes</h2>
 
-<a href="/clientes/agregar" class="btn btn-primary mb-3">+ Agregar</a>
+<a href="/clientes/agregar" class="btn btn-primary mb-3"> Agregar</a>
 
 <table id="tablaClientes" class="table table-bordered text-center">
     <thead>
@@ -55,7 +55,7 @@
     <tbody>
         {% for r in reservas %}
         <tr>
-            <!-- CLICK AL DETALLE -->
+            
             <td>
                 <a href="/reserva/{{ r.reserva_id }}" style="text-decoration:none;">
                     {{ r.nombre }} {{ r.apellido }}
@@ -67,12 +67,12 @@
             <td class="text-success fw-bold">L. {{ r.total }}</td>
 
             <td>
-                <!-- EDITAR (CLIENTE CORRECTO) -->
+              
                 <a href="/clientes/editar/{{ r.cliente_id }}" class="btn btn-warning btn-sm">
                     <i class="fa fa-edit"></i>
                 </a>
 
-                <!-- ELIMINAR -->
+              
                 <a href="/clientes/eliminar/{{ r.cliente_id }}" class="btn btn-danger btn-sm">
                     <i class="fa fa-trash"></i>
                 </a>

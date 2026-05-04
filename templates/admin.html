@@ -3,23 +3,21 @@
 <head>
     <title>Panel Administración</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Íconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
         body {
     margin: 0;
-    background-color: #c8d88a; /* fondo verde claro */
+    background-color: #c8d88a;
 }
 
 /* SIDEBAR */
 .sidebar {
     width: 250px;
     height: 100vh;
-    background: #1f1f2e; /* oscuro elegante */
+    background: #1f1f2e;
     position: fixed;
     color: white;
     padding-top: 20px;
@@ -35,17 +33,15 @@
 }
 
 .sidebar a:hover {
-    background: #c8ff5a; /* verde lima */
+    background: #c8ff5a;
     color: black;
 }
 
-/* CONTENIDO */
 .main {
     margin-left: 250px;
     padding: 25px;
 }
 
-/* TARJETAS */
 .card-box {
     padding: 25px;
     border-radius: 20px;
@@ -60,7 +56,6 @@
     transform: translateY(-6px);
 }
 
-/* COLORES ESTILO DASHBOARD */
 .clientes {
     border-left: 6px solid #c8ff5a;
 }
@@ -95,7 +90,6 @@
     <h2 class="mb-3">Panel de Administración</h2>
     <p class="text-muted">Resumen general del sistema</p>
 
-    <!-- 🔹 OPCIONES (ARRIBA BIEN ORDENADAS) -->
     <div class="row mt-4">
 
         <div class="col-md-4">
@@ -129,7 +123,6 @@
 
     <div class="row mt-5">
 
-        <!-- GRÁFICA 1 -->
         <div class="col-md-6 mb-4">
             <div class="card p-3 shadow" style="border-radius:15px;">
                 <h5>Reservas por tipo</h5>
@@ -137,7 +130,6 @@
             </div>
         </div>
 
-        <!-- GRÁFICA 2 -->
         <div class="col-md-6 mb-4">
             <div class="card p-3 shadow" style="border-radius:15px;">
                 <h5>Actividad semanal</h5>
@@ -149,11 +141,10 @@
 
 </div>
 
-<!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-// GRÁFICO DONA
+
 new Chart(document.getElementById('grafico1'), {
     type: 'doughnut',
     data: {
@@ -169,7 +160,6 @@ new Chart(document.getElementById('grafico1'), {
     }
 });
 
-// GRÁFICO BARRAS
 new Chart(document.getElementById('grafico2'), {
     type: 'bar',
     data: {
@@ -177,7 +167,7 @@ new Chart(document.getElementById('grafico2'), {
         datasets: [{
             label: 'Reservas',
             data: [5, 8, 6, 10, 7],
-            backgroundColor: '#c8ff5a' // verde lima
+            backgroundColor: '#c8ff5a'
         }]
     }
 });
